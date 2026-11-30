@@ -41,6 +41,75 @@ Les conditions de consultation et les restrictions sont précisées dans [LICENS
 
 Le dépôt public ne doit contenir aucun secret, mot de passe, document personnel ou jeu de données de production. Les accès de démonstration sont communiqués séparément.
 
+## Validation académique - Seconde session
+
+**Date de validation : 30 novembre 2026**
+
+Dans le cadre de la préparation de la seconde session du travail de fin d'études, une procédure de reconstruction indépendante de DriveMe a été réalisée à partir des sources versionnées.
+
+La validation académique repose sur le commit [`4e44060`](https://github.com/JoeProAdmin/DriveMe/commit/4e44060), correspondant à un historique de 270 commits avant la finalisation documentaire.
+
+### Reproductibilité de l'installation
+
+Les opérations suivantes ont été réalisées :
+
+* export des sources depuis Git ;
+* préparation d'un jeu de données académique fictif ;
+* remplacement des documents professionnels par 24 fichiers de démonstration ;
+* export et restauration indépendante du dump MySQL ;
+* compilation du backend Spring Boot ;
+* compilation du frontend Angular ;
+* validation du schéma par Flyway et Hibernate ;
+* création d'une configuration Docker Compose académique ;
+* validation du démarrage autonome de l'application.
+
+L'environnement académique est indépendant du déploiement public et utilise des secrets générés localement.
+
+### Validation de l'API REST et des autorisations
+
+Sept contrôles d'intégration ont été exécutés avec succès :
+
+| Requête REST | Profil | Résultat |
+|---|---|---|
+| POST /api/auth/login | Administrateur | HTTP 200 |
+| POST /api/auth/login | Passager | HTTP 200 |
+| POST /api/auth/login | Chauffeur | HTTP 200 |
+| GET /api/admin/stats | Administrateur | HTTP 200 |
+| GET /api/admin/stats | Passager | HTTP 403 |
+| GET /api/admin/stats | Chauffeur | HTTP 403 |
+| GET /api/admin/stats | Sans JWT | HTTP 403 |
+
+Ces résultats démontrent le fonctionnement de l'authentification et du contrôle des autorisations sur l'endpoint administratif testé.
+
+Ils constituent des tests d'intégration ciblés et ne remplacent pas un audit exhaustif de sécurité.
+
+### Jeu de données académique
+
+Le dump de démonstration comprend 13 tables, dont :
+
+* 8 utilisateurs, dont un compte désinscrit ;
+* 5 profils passagers et 3 profils chauffeurs ;
+* 4 courses, dont 2 terminées et 2 annulées ;
+* 2 paiements fictifs validés ;
+* 2 propositions tarifaires et 2 avis ;
+* 5 transactions de portefeuille ;
+* 24 références de documents professionnels fictifs ;
+* 2 incidents SOS et 2 messages de contact fictifs ;
+* 12 entrées d'historique Flyway.
+
+Les statistiques financières de démonstration présentent un montant de 50 MAD de paiements validés et 5 MAD de commissions DriveMe.
+
+Aucune transaction bancaire réelle n'est effectuée.
+
+### Livrable académique
+
+Le dossier destiné au jury comprend les sources versionnées, le dump MySQL académique, les documents fictifs, une configuration Docker dédiée, un script de démarrage et un guide d'installation.
+
+Les ressources académiques et les accès de démonstration sont transmis séparément du dépôt GitHub public.
+
+Cette validation ne constitue pas un nouveau déploiement en production.
+
+
 ## Accès
 
 * Application : https://driveme.cloud
